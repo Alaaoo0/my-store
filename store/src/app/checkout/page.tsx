@@ -19,17 +19,14 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState("");
   const [checkingCoupon, setCheckingCoupon] = useState(false);
 
-  // ✅ حالة جديدة لجلب رقم الواتساب من الإعدادات
   const [storeWhatsapp, setStoreWhatsapp] = useState("");
 
   const router = useRouter();
   
-  // حساب إجمالي الشحن بناءً على المنتجات
   const totalShipping = cart.reduce((total: number, item: any) => total + ((item.shippingCost || 0) * 100 * item.quantity), 0);
   const finalTotal = cartTotal + totalShipping - (appliedCoupon?.discountAmount || 0);
 
   useEffect(() => {
-    // جلب بيانات المستخدم
     fetch("/api/auth/me", { cache: 'no-store' })
       .then(res => res.json())
       .then(data => {
@@ -46,13 +43,10 @@ export default function CheckoutPage() {
         router.push("/login");
       });
 
-    // ✅ جلب رقم الواتساب من إعدادات المتجر
     fetch("/api/settings")
       .then(res => res.json())
       .then(data => {
-        if (data.whatsapp) {
-          setStoreWhatsapp(data.whatsapp);
-        }
+        if (data.whatsapp) setStoreWhatsapp(data.whatsapp);
       })
       .catch(err => console.error("Error fetching settings:", err));
   }, [router]);
@@ -105,12 +99,30 @@ export default function CheckoutPage() {
         setSuccess(true);
         if (clearCart) clearCart();
         
-        // ✅ نستخدم رقم الواتساب الحقيقي يلي جبنا من الإعدادات
-        let msg = `طلب جديد (الدفع عند الاستلام)\n\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n\nالطلبات:\n`;
-        cart.forEach((item: any) => { msg += `- ${item.name} × ${item.quantity} = $${((item.price * item.quantity) / 100).toFixed(2)}\n`; });
-        if (appliedCoupon) msg += `\nالخصم (${appliedCoupon.code}): -$${(appliedCoupon.discountAmount / 100).toFixed(2)}`;
-        if (totalShipping > 0) msg += `\nالشحن: $${(totalShipping / 100).toFixed(2)}`;
-        msg += `\nالمجموع النهائي: $${(finalTotal / 100).toFixed(2)}`;
+        // ✅ هنا صيغة رسالة الواتساب الجديدة والمرتبة
+        let msg = `🛒 *طلب جديد (الدفع عند الاستلام)*\n\n`;
+        msg += `👤 *الاسم:* ${name}\n`;
+        msg += `📞 *الهاتف:* ${phone}\n`;
+        msg += `📍 *العنوان:* ${address}\n\n`;
+        msg += `📦 *المنتجات:*\n`;
+        
+        cart.forEach((item: any) => { 
+          msg += `- ${item.name} × ${item.quantity} = $${((item.price * item.quantity) / 100).toFixed(2)}\n`; 
+        });
+        
+        msg += `\n-------------------\n`;
+        
+        if (appliedCoupon) {
+          msg += `🎟️ *الخصم (${appliedCoupon.code}):* -$${(appliedCoupon.discountAmount / 100).toFixed(2)}\n`;
+        }
+        
+        if (totalShipping > 0) {
+          msg += `🚚 *الشحن:* $${(totalShipping / 100).toFixed(2)}\n`;
+        } else {
+          msg += `🚚 *الشحن:* مجاني\n`;
+        }
+        
+        msg += `\n💰 *المجموع النهائي:* $${(finalTotal / 100).toFixed(2)}\n`;
         
         if (storeWhatsapp) {
            window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
@@ -148,7 +160,6 @@ export default function CheckoutPage() {
   return (
     <div className="max-w-6xl mx-auto p-4 md:p-6 mt-8 bg-gray-50 min-h-screen" dir="rtl">
       
-      {/* شريط التقدم */}
       <div className="flex items-center justify-center mb-10 text-sm font-bold">
         <div className="flex items-center text-gray-400"><span className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">1</span><span className="mx-2">السلة</span></div>
         <div className="w-16 h-1 bg-red-600 mx-2"></div>
@@ -159,41 +170,38 @@ export default function CheckoutPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
-        {/* معلومات التوصيل */}
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-gray-100">
           <h2 className="text-2xl font-bold mb-6 text-gray-900">معلومات التوصيل</h2>
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-2">الاسم الكامل</label>
-              <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all" placeholder="أدخل اسمك الثلاثي" required />
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 outline-none transition-all" placeholder="أدخل اسمك الثلاثي" required />
             </div>
             
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-2">رقم الهاتف</label>
-              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all text-left" placeholder="مثال: 70123456" dir="ltr" required />
+              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 outline-none transition-all text-left" placeholder="مثال: 70123456" dir="ltr" required />
             </div>
             
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-2">العنوان بالتفصيل</label>
-              <textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={3} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition-all" placeholder="المدينة، الشارع، رقم المبنى..." required></textarea>
+              <textarea value={address} onChange={(e) => setAddress(e.target.value)} rows={3} className="w-full border border-gray-300 rounded-xl p-3.5 text-black focus:ring-2 focus:ring-red-500 outline-none transition-all" placeholder="المدينة، الشارع، رقم المبنى..." required></textarea>
             </div>
             
-            {/* طريقة الدفع */}
             <div className="border-2 border-green-500 bg-green-50 p-5 rounded-xl flex items-center gap-4">
               <span className="text-4xl">💵</span>
               <div>
                 <p className="font-bold text-gray-900 text-lg">الدفع عند الاستلام</p>
-                <p className="text-sm text-gray-600 mt-1">بتدفع بس لما يوصلك الطلب لعندك. ما في داعي تدفع هلق.</p>
+                <p className="text-sm text-gray-600 mt-1">بتدفع بس لما يوصلك الطلب لعندك.</p>
               </div>
             </div>
 
-            <button type="submit" disabled={loading} className="w-full bg-red-600 text-white font-bold text-lg py-4 rounded-xl mt-6 hover:bg-red-700 transition-all shadow-lg shadow-red-600/30 disabled:bg-gray-400 disabled:shadow-none">
+            <button type="submit" disabled={loading} className="w-full bg-red-600 text-white font-bold text-lg py-4 rounded-xl mt-6 hover:bg-red-700 transition-all shadow-lg shadow-red-600/30 disabled:bg-gray-400">
               {loading ? "جاري تأكيد الطلب..." : `تأكيد الطلب - $${(finalTotal / 100).toFixed(2)}`}
             </button>
           </form>
         </div>
 
-        {/* ملخص الطلب */}
         <div className="lg:col-span-1">
           <div className="bg-white rounded-2xl shadow-sm p-6 border border-gray-100 sticky top-24">
             <h2 className="text-xl font-bold mb-4 border-b pb-3 text-gray-900">ملخص الطلب</h2>
@@ -216,8 +224,8 @@ export default function CheckoutPage() {
             <div className="mb-4 pt-4 border-t border-gray-100">
               <label className="block text-sm font-bold text-gray-700 mb-2">كود الخصم</label>
               <div className="flex gap-2">
-                <input type="text" value={couponCode} onChange={e => setCouponCode(e.target.value)} placeholder="أدخل الكود" className="w-full border border-gray-300 p-2.5 rounded-lg text-black uppercase focus:ring-1 focus:ring-gray-400 outline-none" />
-                <button type="button" onClick={handleApplyCoupon} disabled={checkingCoupon} className="bg-gray-800 text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-gray-900 disabled:bg-gray-400 transition-colors">
+                <input type="text" value={couponCode} onChange={e => setCouponCode(e.target.value)} placeholder="أدخل الكود" className="w-full border border-gray-300 p-2.5 rounded-lg text-black uppercase outline-none" />
+                <button type="button" onClick={handleApplyCoupon} disabled={checkingCoupon} className="bg-gray-800 text-white px-5 py-2.5 rounded-lg font-bold text-sm hover:bg-gray-900 disabled:bg-gray-400">
                   {checkingCoupon ? "..." : "تطبيق"}
                 </button>
               </div>
