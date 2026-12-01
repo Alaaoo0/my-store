@@ -19,14 +19,17 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState("");
   const [checkingCoupon, setCheckingCoupon] = useState(false);
 
+  // ✅ حالة جديدة لجلب رقم الواتساب من الإعدادات
+  const [storeWhatsapp, setStoreWhatsapp] = useState("");
+
   const router = useRouter();
-  const STORE_WHATSAPP = "96170000000"; // تقدر تغيره لرقمك
   
   // حساب إجمالي الشحن بناءً على المنتجات
   const totalShipping = cart.reduce((total: number, item: any) => total + ((item.shippingCost || 0) * 100 * item.quantity), 0);
   const finalTotal = cartTotal + totalShipping - (appliedCoupon?.discountAmount || 0);
 
   useEffect(() => {
+    // جلب بيانات المستخدم
     fetch("/api/auth/me", { cache: 'no-store' })
       .then(res => res.json())
       .then(data => {
@@ -42,6 +45,16 @@ export default function CheckoutPage() {
         setIsUserLoggedIn(false);
         router.push("/login");
       });
+
+    // ✅ جلب رقم الواتساب من إعدادات المتجر
+    fetch("/api/settings")
+      .then(res => res.json())
+      .then(data => {
+        if (data.whatsapp) {
+          setStoreWhatsapp(data.whatsapp);
+        }
+      })
+      .catch(err => console.error("Error fetching settings:", err));
   }, [router]);
 
   const handleApplyCoupon = async () => {
@@ -91,14 +104,18 @@ export default function CheckoutPage() {
       if (res.ok) {
         setSuccess(true);
         if (clearCart) clearCart();
+        
+        // ✅ نستخدم رقم الواتساب الحقيقي يلي جبنا من الإعدادات
         let msg = `طلب جديد (الدفع عند الاستلام)\n\nالاسم: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}\n\nالطلبات:\n`;
         cart.forEach((item: any) => { msg += `- ${item.name} × ${item.quantity} = $${((item.price * item.quantity) / 100).toFixed(2)}\n`; });
         if (appliedCoupon) msg += `\nالخصم (${appliedCoupon.code}): -$${(appliedCoupon.discountAmount / 100).toFixed(2)}`;
         if (totalShipping > 0) msg += `\nالشحن: $${(totalShipping / 100).toFixed(2)}`;
         msg += `\nالمجموع النهائي: $${(finalTotal / 100).toFixed(2)}`;
-        window.open(`https://wa.me/${STORE_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+        
+        if (storeWhatsapp) {
+           window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
       } else {
-        // 🚨 عرض رسالة الخطأ الحقيقية
         const errorData = await res.json();
         alert(`فشل الطلب: ${errorData.message || 'حدث خطأ غير معروف'}`);
         setLoading(false);
