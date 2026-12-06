@@ -1,0 +1,15 @@
+[33ma6e3598[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Fix settings API and save flat shipping and whatsapp
+[33m003c3e5[m Fix dynamic discount badge and remove free shipping text
+[33m616a605[m Restore stable code, fix cart path, and fix layout
+[33ma86398a[m Fix cart context import path
+[33mff47aec[m Restore cart quantity and settings API
+[33md6b9161[m Restore stable settings page and fix DB sync
+[33m5bbec7c[m Add try-catch to layout to prevent crashes
+[33meb94154[m Fix layout complete
+[33m6eed103[m Fix TypeScript error in layout.tsx by adding missing settings fields
+[33m0468bde[m Add flatShippingCost to schema
+[33mca4dde8[m Fix settings API to save flat shipping, and show shipping in cart
+[33m1736ff3[m Fix flat shipping saving and remove free shipping text
+[33ma13c7c7[m Restore quick add button and dynamic discount badge
+[33m610cd2e[m Implement flat shipping rate controlled by admin settings
+[33mf9a7b5a[m Set cash on delivery as default payment method

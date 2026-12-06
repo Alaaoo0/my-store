@@ -1,0 +1,193 @@
+[33ma6e3598[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m Fix settings API and save flat shipping and whatsapp
+[33m003c3e5[m Fix dynamic discount badge and remove free shipping text
+[33m616a605[m Restore stable code, fix cart path, and fix layout
+[33ma86398a[m Fix cart context import path
+[33mff47aec[m Restore cart quantity and settings API
+[33md6b9161[m Restore stable settings page and fix DB sync
+[33m5bbec7c[m Add try-catch to layout to prevent crashes
+[33meb94154[m Fix layout complete
+[33m6eed103[m Fix TypeScript error in layout.tsx by adding missing settings fields
+[33m0468bde[m Add flatShippingCost to schema
+[33mca4dde8[m Fix settings API to save flat shipping, and show shipping in cart
+[33m1736ff3[m Fix flat shipping saving and remove free shipping text
+[33ma13c7c7[m Restore quick add button and dynamic discount badge
+[33m610cd2e[m Implement flat shipping rate controlled by admin settings
+[33mf9a7b5a[m Set cash on delivery as default payment method
+[33m3a0e4f2[m feat: auto open whatsapp on checkout and auto update balance in navbar
+[33m024ed3b[m feat: added order tracking page and API
+[33m49186c9[m fix: dynamic categories in add product form and fixed dropdown styling
+[33m24bcf3e[m style: enhanced offers page with CTA button and better copy feedback
+[33m9af24d7[m fix: checkout balance loading, cart stock limit, and UI updates
+[33mbebc0f4[m feat: added back button to product page, fixed whatsapp on checkout success, and added description field
+[33mb0eb3ca[m fix: critical balance deduction bug (cents to dollars) and mobile navbar layout
+[33m4289487[m feat: massive update - fixed checkout balance, dynamic about page, cart quantity, back button, add description, and clear cart on logout
+[33ma1b1fe9[m Deduct wallet balance and validate at checkout
+[33m08f6958[m Fix edit product loading state and add shippingCost to edit API
+[33me47b20a[m Add shippingCost to product schema
+[33m75a72ad[m Fix prisma generate in Vercel build
+[33m1733bd6[m Fix Prisma Client not recognizing shippingCost on Vercel
+[33m0232776[m Fix TypeScript error in AddProduct page by typing form state
+[33mcf5e4ac[m Fix AddProduct page: dynamic categories and error handling
+[33m6ce8e42[m feat: restored image upload feature for reviews
+[33m8fd8e64[m fix: improved navbar responsiveness and wallet balance visibility
+[33mecb19fc[m fix: admin check via API for review deletion
+[33mfd8d2e5[m feat: added admin delete review functionality and fixed review image size
+[33m7c14770[m fix: search suggestions z-index to overlap banner
+[33md1e825f[m fix: mobile responsive header to fit all screen sizes
+[33mcef7ba4[m fix: reverted gift icon to standard emoji for better rendering
+[33m2bb03af[m fix: store button dropdown menu working
+[33m7966004[m style: replaced gift emoji with SVG icon for cross-device compatibility
+[33m72b4139[m style: enhanced offers page UI with ticket design and vibrant colors
+[33m58c037a[m fix: explicitly creating offers folder and page
+[33md0be890[m fix: navbar routing and mobile layout
+[33m7ca1263[m fix: mobile responsiveness, removed horizontal scroll
+[33m7f5880b[m feat: added beautiful about page and offers page with navbar link
+[33mf23ad70[m feat: added permanent admin button to navbar
+[33m335ae19[m feat: added admin notifications page and link
+[33ma876dd3[m fix: remove incompatible dynamic exports for cacheComponents
+[33m375d989[m feat: added phone field to user registration and profile
+[33m59ff56d[m fix: disabled caching for settings, wallet, and layout to show dynamic numbers
+[33m32eeaa5[m fix: layout settings fallback and completed customer orders page
+[33m3e6a92a[m fix: checkout and wallet integration
+[33ma171efd[m feat: updated navbar balance and added phone to wallet admin
+[33m018a89e[m feat: added wallet link to admin page
+[33m3a9c9e1[m fix: added Category model and fixed schema relations
+[33m439db4a[m Fix: add wallet transactions relation to User model
+[33m31b6b81[m Add wallet system database and APIs
+[33m8b1da02[m Add wallet deposit and admin approval APIs
+[33me13a27b[m Add wallet system database and APIs
+[33m12501ca[m Add wallet system database and APIs
+[33m1bea3d7[m Add user dashboard profile page
+[33m2089e1f[m Add user dashboard profile page
+[33m6273b77[m Make admin button visible in navbar
+[33m115149e[m Make admin button visible in navbar
+[33me0ad4ed[m Fix review delete button and API
+[33m5ed2fec[m Add admin delete review feature
+[33m56ebfff[m Show total price on quantity change in product page
+[33mc44256a[m Add auto-refresh every 60 seconds to admin orders
+[33m3aa0817[m Make site name dynamic in about page
+[33m26daac7[m Make site name dynamic in privacy and return policy pages
+[33m0ed2e99[m Style order confirmation modal
+[33m27c2dac[m Style share cart modal
+[33m816b88f[m Add share cart feature
+[33madd29bd[m Add user dashboard profile page
+[33md933fcb[m Add smart search autocomplete
+[33m3e379cf[m Fix products API type error with any
+[33mfc42e2c[m Fix: Add prisma generate to postinstall for Vercel
+[33m2125841[m Force Prisma client regeneration for shippingCost
+[33m3064a70[m Fix TypeScript error in products API
+[33mdd19fc9[m Add smart search with category filtering
+[33md3a3c7a[m Add image upload to reviews
+[33md4274ef[m Add product shipping cost feature
+[33m6d11305[m Add smooth scroll to products and dynamic hero text
+[33m155dba4[m Add countdown timer to hero banner
+[33m891fb50[m Add AliExpress style sidebar for categories
+[33med5403f[m Implement instant category filter sidebar on home page
+[33mb9b5210[m Fix Navbar code
+[33mf5f66a0[m Add category management and dynamic navbar
+[33mf95f43a[m Fix: show confirm receipt button only when order is delivered
+[33m2297b6f[m Restore admin settings and fix checkout login requirement
+[33m050969a[m Restore admin settings and fix checkout login requirement
+[33md45d0c2[m Update store settings and features
+[33mac916bd[m Update store settings and features
+[33md455ef3[m Update store settings and features
+[33m91af2a2[m Update store settings and features
+[33mef00ba1[m Fix admin login cookie and hardcode password temporarily
+[33m651f53f[m Fix admin login cookie and hardcode password temporarily
+[33m905f6aa[m Fix admin login separation and middleware
+[33m2cc64f7[m Add admin logout button and API
+[33m4e1936f[m Fix admin login cookie NextResponse
+[33m7f0d8c0[m Add detailed error logging for push notifications
+[33m279d6d4[m Add detailed error logging for push notifications
+[33m8b27102[m Add detailed error logging for push notifications
+[33me61b3a2[m Fix web-push import for Vercel build
+[33m37fb4c6[m Complete push notification integration
+[33mc49a336[m Add back button to add product page
+[33m5cf0795[m Restore CSV import feature
+[33m33adf1e[m Convert store to PWA (Progressive Web App)
+[33md4eb143[m Add related products section to product page
+[33m063248f[m Add inventory management and out of stock UI
+[33m2b4783a[m Fix admin middleware redirect and admin orders page
+[33mfcd6432[m Add custom beautiful confirmation modal for orders
+[33mf8b767f[m Add customer receipt confirmation logic
+[33mfe8c9a8[m Add confirm receipt button for customers
+[33m602412d[m Restore export button in admin orders page
+[33m2e10ac9[m Fix admin security and customer orders view
+[33med95958[m Add CSV export and update Navbar colors
+[33m1291a01[m Fix admin orders page and add missing API
+[33m8301a03[m Add orders button to admin dashboard
+[33mce3183f[m Add customer orders page and status field
+[33me63625e[m Add reviews to product page
+[33md82b1e6[m Add back button to settings page
+[33m6cf2276[m Add reset stats button to settings page
+[33m9128226[m Fix stats API for Next.js 16
+[33m809a332[m Add Admin Dashboard with Statistics and Recent Orders
+[33m6c166d7[m Add coupon validation to checkout and orders
+[33mbae145d[m Fix cart quantity logic
+[33m57743c7[m Downgrade Prisma to v5 to fix Vercel build
+[33mfa6e47a[m Add coupons button to admin dashboard
+[33m1f31648[m Fix invisible quantity text color
+[33m6660fdf[m Add animations and fix prisma import
+[33m92224b1[m Fix Prisma connection limit by using singleton globally
+[33m55ce9e5[m Add categories to products and make sidebar functional
+[33ma064384[m Remove Google Auth and fix Navbar links
+[33md2681b0[m Force clean auth files
+[33m15db84a[m Force fix Navbar UTF-8 issue
+[33mbcf3035[m Final fix for Auth and Navbar
+[33md3ffe3f[m Fix callback cookie and Navbar state
+[33m56e125c[m Fix DB connections and Navbar logout state
+[33m2cad325[m Fix Prisma singleton and DB connections
+[33m37f5d52[m Fix OAuth cookie by setting on NextResponse
+[33m0081e3f[m Remove force-dynamic from callback route
+[33m8c4d2c2[m Fix NextResponse cookie setting for OAuth
+[33m68faf27[m Add OAuth callback route
+[33m38146c0[m Add missing supabase client files
+[33mea84c78[m Add Google button to register page
+[33m0369a67[m Add Google OAuth integration
+[33ma5a0cff[m Remove force-dynamic from auth APIs to fix Next.js 16 build
+[33m3c9d4ae[m Fix prisma alias to default attribute
+[33m2d2616e[m Fix prisma schema syntax error (extra brace)
+[33m801b680[m Disable cache for auth routes and navbar
+[33m0f10463[m Fix login redirect and navbar update
+[33m599763c[m Add clean auth files from terminal
+[33m55cbce8[m Add about, return, and privacy pages
+[33m68992e4[m Fix JSX syntax error in products page
+[33m9422c5a[m Link view all button to products page
+[33m453e0cf[m Add functional search bar and search page
+[33mc58b318[m Add settings API route
+[33ma132581[m Fix 500 error on product page
+[33mdbc29d2[m Fix Footer Props TypeScript Error
+[33m98ddf26[m Fix Prisma relation for OrderItem
+[33me224ef7[m Fix WishlistButton and Layout build errors
+[33m82e183f[m Fix WishlistButton and Layout build errors
+[33mb5686c2[m Add Admin Login, Wishlist, and Settings
+[33m3958773[m Add Admin Login, Wishlist, and Settings
+[33m69bb3bd[m Force webpack build
+[33m228ab1f[m Force webpack build
+[33mc0f7f46[m Move types to dependencies for Vercel
+[33m074ec6a[m Save UI files properly
+[33m7d85836[m Fix tailwind css syntax for v3
+[33m6b6786c[m Force fresh package.json and lockfile
+[33m6c3e9d3[m Add .npmrc and fix build script
+[33mf976a37[m Force install tailwind in build script
+[33m9f108dd[m Add postcss and tailwind config files
+[33m7246d8a[m Fix build command properly
+[33m1c99543[m Fix build script to use webpack
+[33m76951f7[m Force npm install in build command to fix Vercel
+[33m6c4566d[m Force fresh lockfile to fix Vercel tailwind issue
+[33mddf73cd[m Fix build command to use webpack
+[33m07157fb[m Disable turbopack to fix Vercel build
+[33med55b4f[m Clean package.json for Vercel
+[33mcf4fa6a[m Force install tailwind in build script
+[33m74e817d[m Remove non-existent turbopack package
+[33m0685e9a[m Force webpack and add turbopack tailwind dependency
+[33m28d81b4[m Add vercel.json to force tailwind installation
+[33m2806afa[m Update package-lock.json to include tailwind
+[33mf3649d8[m Fix package.json syntax
+[33mc095854[m Fix Vercel build by removing dynamic export
+[33mfc3035d[m Fix Vercel build with dynamic API routes
+[33m22c6b12[m Delete prisma.config.ts to fix build
+[33m671c815[m Fix TypeScript types for Vercel deployment
+[33m78101fb[m Update store UI to AliExpress style
+[33m2425830[m Store is ready for production
+[33m0ab660a[m Initial commit
