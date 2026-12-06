@@ -87,10 +87,15 @@ export default function AdminPage() {
           <Link href="/admin/wallet" className="bg-orange-600 text-white px-4 py-2 rounded-lg hover:bg-orange-700">
             💳 المحفظة
           </Link>
-          {/* 👈 ضفنا زر الإشعارات هون */}
           <Link href="/admin/notifications" className="bg-yellow-500 text-white px-4 py-2 rounded-lg hover:bg-yellow-600">
             🔔 الإشعارات
           </Link>
+          
+          {/* ✅ زر QR Code الجديد */}
+          <Link href="/admin/qr" className="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700">
+            📱 QR Code
+          </Link>
+
           <Link href="/admin/settings" className="bg-gray-800 text-white px-4 py-2 rounded-lg hover:bg-gray-900">
             ⚙️ الإعدادات
           </Link>
