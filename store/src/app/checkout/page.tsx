@@ -19,11 +19,14 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState("");
   const [checkingCoupon, setCheckingCoupon] = useState(false);
 
+  // ✅ جلب الشحن الثابت ورقم الواتساب من الإعدادات
+  const [flatShipping, setFlatShipping] = useState(0);
   const [storeWhatsapp, setStoreWhatsapp] = useState("");
 
   const router = useRouter();
   
-  const totalShipping = cart.reduce((total: number, item: any) => total + ((item.shippingCost || 0) * 100 * item.quantity), 0);
+  // ✅ حساب الشحن الثابت
+  const totalShipping = flatShipping * 100; 
   const finalTotal = cartTotal + totalShipping - (appliedCoupon?.discountAmount || 0);
 
   useEffect(() => {
@@ -43,10 +46,12 @@ export default function CheckoutPage() {
         router.push("/login");
       });
 
+    // ✅ جلب الإعدادات
     fetch("/api/settings")
       .then(res => res.json())
       .then(data => {
         if (data.whatsapp) setStoreWhatsapp(data.whatsapp);
+        if (data.flatShippingCost !== undefined) setFlatShipping(Number(data.flatShippingCost));
       })
       .catch(err => console.error("Error fetching settings:", err));
   }, [router]);
@@ -99,7 +104,6 @@ export default function CheckoutPage() {
         setSuccess(true);
         if (clearCart) clearCart();
         
-        // ✅ هنا صيغة رسالة الواتساب الجديدة والمرتبة
         let msg = `🛒 *طلب جديد (الدفع عند الاستلام)*\n\n`;
         msg += `👤 *الاسم:* ${name}\n`;
         msg += `📞 *الهاتف:* ${phone}\n`;
@@ -116,16 +120,17 @@ export default function CheckoutPage() {
           msg += `🎟️ *الخصم (${appliedCoupon.code}):* -$${(appliedCoupon.discountAmount / 100).toFixed(2)}\n`;
         }
         
+        // ✅ إضافة الشحن للرسالة فقط إذا كان هناك سعر، بدون كلمة "مجاني"
         if (totalShipping > 0) {
           msg += `🚚 *الشحن:* $${(totalShipping / 100).toFixed(2)}\n`;
-        } else {
-          msg += `🚚 *الشحن:* مجاني\n`;
         }
         
         msg += `\n💰 *المجموع النهائي:* $${(finalTotal / 100).toFixed(2)}\n`;
         
-        if (storeWhatsapp) {
-           window.open(`https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
+        const cleanWhatsapp = storeWhatsapp.replace(/\D/g, '');
+        
+        if (cleanWhatsapp) {
+           window.open(`https://wa.me/${cleanWhatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
         }
       } else {
         const errorData = await res.json();
@@ -171,7 +176,11 @@ export default function CheckoutPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         
         <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm p-6 md:p-8 border border-gray-100">
-          <h2 className="text-2xl font-bold mb-6 text-gray-900">معلومات التوصيل</h2>
+          {/* ✅ ظبطنا العنوان هون */}
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-gray-900 border-r-4 border-red-500 pr-3">معلومات التوصيل</h2>
+          </div>
+          
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="block text-sm font-bold text-gray-700 mb-2">الاسم الكامل</label>
@@ -236,7 +245,14 @@ export default function CheckoutPage() {
             <div className="space-y-3 pt-4 border-t border-gray-100">
               <div className="flex justify-between text-gray-600 text-sm"><span>المجموع الفرعي</span><span>${(cartTotal / 100).toFixed(2)}</span></div>
               {appliedCoupon && <div className="flex justify-between text-green-600 font-bold text-sm"><span>الخصم</span><span>-${(appliedCoupon.discountAmount / 100).toFixed(2)}</span></div>}
-              <div className="flex justify-between text-gray-600 text-sm"><span>الشحن</span><span className="text-gray-800 font-bold">{totalShipping > 0 ? `$${(totalShipping / 100).toFixed(2)}` : "مجاني"}</span></div>
+              
+              {/* ✅ الشحن يظهر فقط إذا كان هناك سعر، وبدون كلمة "مجاني" */}
+              {totalShipping > 0 && (
+                <div className="flex justify-between text-gray-600 text-sm">
+                  <span>الشحن</span>
+                  <span className="text-gray-800 font-bold">${(totalShipping / 100).toFixed(2)}</span>
+                </div>
+              )}
               
               <div className="flex justify-between font-black text-2xl text-red-600 mt-4 pt-4 border-t border-gray-100">
                 <span>الإجمالي:</span>
